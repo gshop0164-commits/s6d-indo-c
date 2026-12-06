@@ -20,5 +20,7 @@ const clean = LINE.trim();
 const n = [...clean].length;
 if (n < 1 || n > 280) throw new Error(`line is ${n} characters, gate needs 1-280`);
 if (/\n|\r/.test(clean)) throw new Error('line must be one line');
-writeFileSync(join(outDir, 'entry.txt'), clean, 'utf8');
-console.log(`wrote entry.txt (${n} chars)`);
+// Normalise the separator spacing so the line reads evenly.
+const single = clean.replace(/\s+—\s+/g, ' — ').replace(/ {2,}/g, ' ');
+writeFileSync(join(outDir, 'entry.txt'), single, 'utf8');
+console.log(`wrote entry.txt (${[...single].length} chars)`);
